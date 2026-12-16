@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "path": "REPLACE_WITH_INPUT_FILE.csv",
+    "encoding": "utf-8-sig",
+    "separator": ",",
+    "has_header": true
+  },
+  "cleaning": [
+    {
+      "op": "strip_strings",
+      "columns": ["REPLACE_WITH_CATEGORICAL_COLUMN"]
+    },
+    {
+      "op": "coerce_numeric",
+      "columns": ["REPLACE_WITH_NUMERIC_COLUMN"],
+      "on_error": "fail"
+    }
+  ],
+  "analyses": [
+    {
+      "type": "describe",
+      "columns": ["REPLACE_WITH_NUMERIC_COLUMN"],
+      "group_by": ["REPLACE_WITH_CATEGORICAL_COLUMN"]
+    }
+  ],
+  "figures": [
+    {
+      "type": "boxplot",
+      "outcome": "REPLACE_WITH_NUMERIC_COLUMN",
+      "group": "REPLACE_WITH_CATEGORICAL_COLUMN",
+      "title": "REPLACE_WITH_TASK_SPECIFIC_TITLE",
+      "ylabel": "REPLACE_WITH_UNIT_AWARE_AXIS_LABEL",
+      "show_points": true
+    }
+  ]
+}

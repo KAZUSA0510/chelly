@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "path": "minimal.csv",
+    "encoding": "utf-8-sig",
+    "separator": ",",
+    "has_header": true
+  },
+  "cleaning": [
+    {
+      "op": "replace_missing",
+      "tokens": ["", "NA"]
+    },
+    {
+      "op": "coerce_numeric",
+      "columns": ["response", "predictor"],
+      "on_error": "fail"
+    },
+    {
+      "op": "drop_exact_duplicates"
+    },
+    {
+      "op": "impute_missing",
+      "column": "predictor",
+      "strategy": "median"
+    },
+    {
+      "op": "range_rule",
+      "column": "response",
+      "min": 0,
+      "max": 100,
+      "action": "flag"
+    }
+  ],
+  "analyses": [
+    {
+      "type": "describe",
+      "columns": ["response", "predictor"],
+      "group_by": ["group"]
+    },
+    {
+      "type": "compare_groups",
+      "group": "group",
+      "outcomes": ["response"],
+      "test": "welch",
+      "pairwise": false,
+      "alpha": 0.05
+    },
+    {
+      "type": "correlation",
+      "columns": ["response", "predictor"],
+      "method": "pearson"
+    },
+    {
+      "type": "regression",
+      "outcome": "response",
+      "numeric_predictors": ["predictor"],
+      "categorical_predictors": ["group"],
+      "se_type": "HC3"
+    }
+  ],
+  "figures": [
+    {
+      "type": "boxplot",
+      "outcome": "response",
+      "group": "group",
+      "title": "Synthetic example: response by group",
+      "ylabel": "Response (arbitrary unit)",
+      "show_points": true
+    },
+    {
+      "type": "scatter",
+      "x": "predictor",
+      "y": "response",
+      "group": "group",
+      "title": "Synthetic example: response versus predictor",
+      "xlabel": "Predictor (arbitrary unit)",
+      "ylabel": "Response (arbitrary unit)"
+    },
+    {
+      "type": "histogram",
+      "column": "response",
+      "title": "Synthetic example: response distribution",
+      "xlabel": "Response (arbitrary unit)"
+    }
+  ]
+}
